@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.appName }}
+spec:
+  replicas: {{ .Values.appReplicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.appName }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.appName }}
+    spec:
+      containers:
+      - name: {{ .Values.appName }}
+        image: "{{ .Values.appImage }}:{{ .Values.appVersion }}"
+        ports:
+        - containerPort: {{ .Values.containerPort }}
+        env:
+        {{- range .Values.containerEnvVars}}
+        - name: {{ .name }}
+          value: {{ .value | quote }}
+        {{- end}}
+        livenessProbe:
+          {{- if eq (.Values.livenessProbeType) "http" }}
+          httpGet:
+            path: {{ .Values.livenessHttpPath }}
+            port: {{ .Values.containerPort }}
+          {{- else }}
+          grpc:
+            port: {{ .Values.containerPort }}
+          {{- end }}
+          initialDelaySeconds: {{ .Values.livenessDelaySeconds }}
+          periodSeconds: {{ .Values.livenessPeriodSeconds }}
+
+        readinessProbe:
+          {{- if eq (.Values.readinessProbeType) "http" }}
+          httpGet:
+            path: {{ .Values.readinessHttpPath }}
+            port: {{ .Values.containerPort }}
+          {{- else }}
+          grpc:
+            port: {{ .Values.containerPort }}
+          {{- end }}
+          initialDelaySeconds: {{ .Values.readinessDelaySeconds }}
+          periodSeconds: {{ .Values.readinessPeriodSeconds }}
+        resources:
+          limits:
+            cpu: {{ .Values.resourceLimits.cpu }}
+            memory: {{ .Values.resourceLimits.memory }}
+          requests:
+            cpu: {{ .Values.resourceRequests.cpu }}
+            memory: {{ .Values.resourceRequests.memory }}

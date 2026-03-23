@@ -1,0 +1,19 @@
+appName: cartservice
+appImage: gcr.io/google-samples/microservices-demo/cartservice
+appVersion: v0.10.1
+appReplicas: 2
+containerPort: 7070
+containerEnvVars:
+- name: PORT
+  value: "7070"
+- name: REDIS_ADDR
+  value: "redis-cart:6379"
+resourceLimits:
+  cpu: "300m"
+  memory: "128Mi"
+resourceRequests:
+  cpu: "200m"
+  memory: "64Mi"
+
+serviceType: ClusterIP
+servicePort: 7070

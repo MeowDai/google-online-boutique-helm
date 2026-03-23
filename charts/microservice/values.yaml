@@ -1,0 +1,27 @@
+appName: servicename
+appImage: gcr.io/google-samples/microservices-demo/servicename
+appVersion: v0.10.1
+appReplicas: 2
+containerPort: 8080
+containerEnvVars:
+  - key: "ENV_VAR_1"
+    value: "value1"
+  - key: "ENV_VAR_2"
+    value: "value2"
+livenessProbeType: grpc
+livenessHttpPath: /healthz
+readinessProbeType: grpc
+readinessHttpPath: /healthz
+livenessDelaySeconds: 15
+livenessPeriodSeconds: 5
+readinessDelaySeconds: 15
+readinessPeriodSeconds: 5
+resourceLimits:
+  cpu: "200m"
+  memory: "128Mi"
+resourceRequests:
+  cpu: "100m"
+  memory: "64Mi"
+  
+serviceType: ClusterIP
+servicePort: 8080
