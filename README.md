@@ -1,6 +1,6 @@
 # Online Boutique Helm Charts
 
-Helm-based Kubernetes deployment for Google Online Boutique (microservices-demo), with one reusable chart for stateless services and one dedicated chart for Redis.
+Helm-based Kubernetes deployment for Google Online Boutique ([microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo)), with one reusable chart for stateless services and one dedicated chart for Redis.
 
 ## What This Repository Includes
 
